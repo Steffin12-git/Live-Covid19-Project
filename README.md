@@ -10,7 +10,7 @@
 
 ## 🧾 1. Project Overview
 
-This project provides a **real-time automated COVID-19 tracking system**. It leverages public health data APIs and automates the full ETL workflow—from extraction to visualization—offering an interactive Power BI dashboard for global monitoring.
+This project is a **COVID-19 tracking pipeline built to run once a day**. It uses public health data APIs and automates the full ETL workflow—from extraction to visualization—offering an interactive Power BI dashboard for global monitoring.
 
 - **API**: [disease.sh](https://disease.sh/)
 - **ETL**: Python + SQLite + MS Excel
@@ -36,11 +36,12 @@ This project provides a **real-time automated COVID-19 tracking system**. It lev
 ### ✅ Dataset Fields:
 - `country`, `cases`, `todayCases`, `deaths`, `todayDeaths`
 - `recovered`, `todayRecovered`, `active`, `critical`, `population`
-- `fetch_date` (auto-refreshed daily)
+- `fetch_date` (the date of each run)
 
 ### 📡 Data Source:
 - API Endpoint: `https://disease.sh/v3/covid-19/countries`
-- Refreshed and logged **daily** using Python → SQLite → Excel
+- Each run adds one day of data: Python → SQLite → Excel
+- The sample in this repository holds 3 days (18 to 20 July 2025) for 231 countries and territories
 
 ---
 
@@ -100,7 +101,7 @@ This project provides a **real-time automated COVID-19 tracking system**. It lev
   - [Log files/log.txt](./Log%20files/log.txt)
   - [Log files/error_log.txt](./Log%20files/error_log.txt)
 
-✅ The pipeline ensures the **Excel** and **SQLite DB** are updated daily with minimal manual effort.
+✅ Each run updates the **SQLite DB** and the **Excel** file. It skips the insert if the data for that day is already stored.
 
 ---
 
@@ -149,13 +150,13 @@ This project provides a **real-time automated COVID-19 tracking system**. It lev
 
 ## 🏁 10. Conclusion
 
-This project is a strong showcase of full-stack data skills—ideal for data analyst and BI developer roles:
+This project covers the full path from a public API to a dashboard:
 
 - ✅ API Integration & ETL
-- ✅ Real-time data pipelines
+- ✅ Scheduled daily data pipeline
 - ✅ SQLite + Excel syncing
 - ✅ Power BI dashboarding
-- ✅ End-to-end automation
+- ✅ Automated extract, load and export
 
 ---
 
